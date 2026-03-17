@@ -24,4 +24,9 @@ public class JoggerService {
     public JoggerResponseDto findJogger(Long id) {
         return JoggerMapper.mapJoggerToResponseDto(joggerRepository.findById(id).orElseThrow(() -> new JoggerNotFoundException(id)));
     }
+
+    public void deleteJogger(Long id) {
+        joggerRepository.findById(id).orElseThrow(() -> new JoggerNotFoundException(id));
+        joggerRepository.deleteById(id);
+    }
 }
