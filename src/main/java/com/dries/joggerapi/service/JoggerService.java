@@ -26,7 +26,7 @@ public class JoggerService {
     }
 
     public void deleteJogger(Long id) {
-        joggerRepository.findById(id).orElseThrow(() -> new JoggerNotFoundException(id));
+        findJogger(id);
         joggerRepository.deleteById(id);
     }
 }
