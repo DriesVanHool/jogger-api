@@ -65,6 +65,54 @@ class JoggerServiceTest {
         verify(joggerRepository).save(any(Jogger.class));
     }
 
+
+    @Test
+    void editJoggerUpdatesExistingJogger() {
+        Long joggerId = 1L;
+        Time time = new Time();
+        time.setMinutes(19);
+        time.setSeconds(12);
+
+        Jogger existingJogger = new Jogger();
+        existingJogger.setId(joggerId);
+        existingJogger.setBibNumber(7);
+        existingJogger.setName("Old Name");
+        existingJogger.setYearOfBirth(1988);
+
+        JoggerRequestDto requestDto = new JoggerRequestDto();
+        requestDto.setBibNumber(21);
+        requestDto.setName("Peregrin Took");
+        requestDto.setYearOfBirth(1995);
+        requestDto.setLocation("The Shire");
+        requestDto.setTime(time);
+        requestDto.setGender(Gender.MAN);
+
+        when(joggerRepository.findById(joggerId)).thenReturn(java.util.Optional.of(existingJogger));
+        when(joggerRepository.save(existingJogger)).thenReturn(existingJogger);
+
+        JoggerResponseDto responseDto = joggerService.editJogger(joggerId, requestDto);
+
+        assertEquals("Peregrin Took", responseDto.getName());
+        assertEquals(21, responseDto.getBibNumber());
+        assertEquals(1995, responseDto.getYearOfBirth());
+        assertEquals("The Shire", existingJogger.getLocation());
+        assertEquals(19, existingJogger.getTime().getMinutes());
+        assertEquals(12, existingJogger.getTime().getSeconds());
+        assertEquals(Gender.MAN, existingJogger.getGender());
+        verify(joggerRepository).save(existingJogger);
+    }
+
+    @Test
+    void editJoggerThrowsWhenJoggerDoesNotExist() {
+        Long joggerId = 99L;
+        JoggerRequestDto requestDto = new JoggerRequestDto();
+        when(joggerRepository.findById(joggerId)).thenReturn(Optional.empty());
+
+        assertThrows(JoggerNotFoundException.class, () -> joggerService.editJogger(joggerId, requestDto));
+
+        verify(joggerRepository, never()).save(any(Jogger.class));
+    }
+
     @Test
     void deleteJoggerDeletesExistingJogger() {
         Long joggerId = 1L;
