@@ -21,12 +21,16 @@ public class JoggerMapper {
 
     public static Jogger mapRequestDtoToJogger(JoggerRequestDto joggerRequestDto) {
         Jogger jogger = new Jogger();
+        updateJoggerFromRequestDto(jogger, joggerRequestDto);
+        return jogger;
+    }
+
+    public static void updateJoggerFromRequestDto(Jogger jogger, JoggerRequestDto joggerRequestDto) {
         jogger.setBibNumber(joggerRequestDto.getBibNumber());
         jogger.setName(joggerRequestDto.getName());
         jogger.setYearOfBirth(joggerRequestDto.getYearOfBirth());
         jogger.setLocation(joggerRequestDto.getLocation());
         jogger.setTime(joggerRequestDto.getTime());
         jogger.setGender(joggerRequestDto.getGender());
-        return jogger;
     }
 }

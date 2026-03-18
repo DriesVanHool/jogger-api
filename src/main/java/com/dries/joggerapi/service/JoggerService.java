@@ -40,12 +40,7 @@ public class JoggerService {
 
     public JoggerResponseDto editJogger(Long id, JoggerRequestDto joggerRequestDto) {
         Jogger jogger = joggerRepository.findById(id).orElseThrow(() -> new JoggerNotFoundException(id));
-        jogger.setBibNumber(joggerRequestDto.getBibNumber());
-        jogger.setName(joggerRequestDto.getName());
-        jogger.setYearOfBirth(joggerRequestDto.getYearOfBirth());
-        jogger.setLocation(joggerRequestDto.getLocation());
-        jogger.setTime(joggerRequestDto.getTime());
-        jogger.setGender(joggerRequestDto.getGender());
+        JoggerMapper.updateJoggerFromRequestDto(jogger, joggerRequestDto);
         Jogger savedJogger = joggerRepository.save(jogger);
         return JoggerMapper.mapJoggerToResponseDto(savedJogger);
     }
