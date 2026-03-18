@@ -37,4 +37,11 @@ public class JoggerService {
         Jogger savedJogger = joggerRepository.save(jogger);
         return JoggerMapper.mapJoggerToResponseDto(savedJogger);
     }
+
+    public JoggerResponseDto editJogger(Long id, JoggerRequestDto joggerRequestDto) {
+        Jogger jogger = joggerRepository.findById(id).orElseThrow(() -> new JoggerNotFoundException(id));
+        JoggerMapper.updateJoggerFromRequestDto(jogger, joggerRequestDto);
+        Jogger savedJogger = joggerRepository.save(jogger);
+        return JoggerMapper.mapJoggerToResponseDto(savedJogger);
+    }
 }
