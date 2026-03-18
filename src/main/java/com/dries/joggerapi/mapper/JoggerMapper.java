@@ -1,5 +1,6 @@
 package com.dries.joggerapi.mapper;
 
+import com.dries.joggerapi.dto.JoggerRequestDto;
 import com.dries.joggerapi.dto.JoggerResponseDto;
 import com.dries.joggerapi.model.Jogger;
 
@@ -16,5 +17,16 @@ public class JoggerMapper {
             joggerResponseDTO.setClubName("No club");
         }
         return joggerResponseDTO;
+    }
+
+    public static Jogger mapRequestDtoToJogger(JoggerRequestDto joggerRequestDto) {
+        Jogger jogger = new Jogger();
+        jogger.setBibNumber(joggerRequestDto.getBibNumber());
+        jogger.setName(joggerRequestDto.getName());
+        jogger.setYearOfBirth(joggerRequestDto.getYearOfBirth());
+        jogger.setLocation(joggerRequestDto.getLocation());
+        jogger.setTime(joggerRequestDto.getTime());
+        jogger.setGender(joggerRequestDto.getGender());
+        return jogger;
     }
 }

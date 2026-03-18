@@ -1,7 +1,9 @@
 package com.dries.joggerapi.service;
 
+import com.dries.joggerapi.dto.JoggerRequestDto;
 import com.dries.joggerapi.dto.JoggerResponseDto;
 import com.dries.joggerapi.mapper.JoggerMapper;
+import com.dries.joggerapi.model.Jogger;
 import com.dries.joggerapi.repository.JoggerRepository;
 import com.dries.joggerapi.util.JoggerNotFoundException;
 import org.springframework.stereotype.Service;
@@ -28,5 +30,11 @@ public class JoggerService {
     public void deleteJogger(Long id) {
         findJogger(id);
         joggerRepository.deleteById(id);
+    }
+
+    public JoggerResponseDto createJogger(JoggerRequestDto joggerRequestDto) {
+        Jogger jogger = JoggerMapper.mapRequestDtoToJogger(joggerRequestDto);
+        Jogger savedJogger = joggerRepository.save(jogger);
+        return JoggerMapper.mapJoggerToResponseDto(savedJogger);
     }
 }
